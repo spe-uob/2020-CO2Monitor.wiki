@@ -32,7 +32,7 @@
     "name": "MVB",
     "links": {
       "self": "http://foo/buildings/0",
-      "children": "http://foo/buildings/0/children"
+      "children": "http://foo/buildings/0/rooms"
     },
   },
   {
