@@ -8,14 +8,43 @@
 ***
 # Test Table
 
-| Syntax      | Description | Test Text     |
+| Syntax      | Data Type   | Description   |
 | :---        |    :----:   |          ---: |
-| Header      | Title       | Here's this   |
-| Paragraph   | Text        | And more      |
+| Header      | String      | Here's this   |
+| Paragraph   | Int         | And more      |
 
 
 ***
 # Buildings
+
+## Retrieve a List of Buildings
+`/buildings`
+| Syntax      | Data Type   | Description                |
+| :---        |    :----:   |                       ---: |
+| ID          | Int         | Primary Key                |
+| Name        | String      | Name of building           |
+| Links       | Object      | links to self and children |
+
+```json
+[
+  {
+    "id": 0,
+    "name": "MVB",
+    "links": {
+      "self": "http://foo/buildings/0",
+      "children": "http://foo/buildings/0/children"
+    },
+  },
+  {
+    "id": 1,
+    "name": "Queens",
+    "links": {
+      "self": "http://foo/buildings/1",
+      "children": "http://foo/buildings/1/rooms"
+    },
+  }
+]
+```
 
 ***
 # Rooms
