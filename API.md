@@ -1,9 +1,9 @@
 # API Page
 
-1. [Buildings](#test-table)
-2. [Rooms](#test-table)
-3. [Devices](#test-table)
-4. [Data](#test-table)
+1. [Buildings](#buildings)
+2. [Rooms](#rooms)
+3. [Devices](#devices)
+4. [Data](#data)
 
 ***
 # Test Table
@@ -15,3 +15,18 @@
 
 
 ***
+# Buildings
+
+***
+# Rooms
+
+***
+# Devices
+
+***
+# Data
+
+
+
+
+
