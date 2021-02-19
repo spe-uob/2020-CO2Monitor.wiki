@@ -7,15 +7,6 @@
 4. [Data](#data)
 
 ***
-# Test Table
-
-| Syntax      | Data Type   | Description   |
-| :---        | :---        |:---           |
-| Header      | String      | Here's this   |
-| Paragraph   | Int         | And more      |
-
-
-***
 # Buildings
 
 ## Retrieve a List of Buildings
