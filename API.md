@@ -45,6 +45,8 @@
   }
 ]
 ```
+## Get a Building
+`/buildings/:id`
 
 ***
 # Rooms
