@@ -20,7 +20,7 @@
 ## Retrieve a List of Buildings
 `/buildings`
 | Syntax      | Data Type   | Description                |
-| :---        |    :----:   |                       ---: |
+| :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
 | Name        | String      | Name of building           |
 | Links       | Object      | links to self and children |
