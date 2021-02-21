@@ -112,7 +112,7 @@
 # Readings
 
 ## Retrieve a List of Readings
-`/buildings/:id/rooms/:id/devices/:id/readings`
+`/buildings/:id/rooms/:id/sensors/:id/readings`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
@@ -134,5 +134,5 @@
 ]
 ```
 ## Get a Reading
-`/buildings/:id/rooms/:id/devices/:id/reading/??`
+`/buildings/:id/rooms/:id/sensors/:id/reading/??`
 ***
