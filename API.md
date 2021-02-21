@@ -3,7 +3,7 @@
 
 1. [Buildings](#buildings)
 2. [Rooms](#rooms)
-3. [Devices](#devices)
+3. [Sensors](#sensors)
 4. [Reading](#readings)
 
 ***
@@ -75,10 +75,10 @@
 `/buildings/:id/rooms/:id`
 
 ***
-# Devices
+# Sensors
 
 ## Retrieve a List of Devices
-`/buildings/:id/rooms/:id/devices`
+`/buildings/:id/rooms/:id/sensors`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
@@ -91,22 +91,22 @@
   "id": 10,  
   "description": "Back of room a",  
   "links": {
-      "self": "http://foo/buildings/:id/rooms/:id/devices/10",
-      "children": "http://foo//buildings/:id/rooms/:id/devices/10/data"
+      "self": "http://foo/buildings/:id/rooms/:id/sensors/10",
+      "children": "http://foo//buildings/:id/rooms/:id/sensors/10/data"
     }  
   },  
   {  
     "id": 11,  
     "description": "Front of room b",  
     "links": {
-      "self": "http://foo/buildings/:id/rooms/:id/devices/10",
-      "children": "http://foo//buildings/:id/rooms/:id/devices/10/data"
+      "self": "http://foo/buildings/:id/rooms/:id/sensors/10",
+      "children": "http://foo//buildings/:id/rooms/:id/sensors/10/data"
     }  
   }
 ]
 ```
-## Get a Device
-`/buildings/:id/rooms/:id/devices/:id`
+## Get a Sensor
+`/buildings/:id/rooms/:id/sensors/:id`
 
 ***
 # Readings
