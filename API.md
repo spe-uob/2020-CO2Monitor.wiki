@@ -4,7 +4,7 @@
 1. [Buildings](#buildings)
 2. [Rooms](#rooms)
 3. [Devices](#devices)
-4. [Reading](#reading)
+4. [Reading](#readings)
 
 ***
 # Buildings
