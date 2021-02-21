@@ -109,10 +109,10 @@
 `/buildings/:id/rooms/:id/devices/:id`
 
 ***
-# Data
+# Readings
 
-## Retrieve a List of Data
-`/buildings/:id/rooms/:id/devices/:id/data`
+## Retrieve a List of Readings
+`/buildings/:id/rooms/:id/devices/:id/readings`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
@@ -133,6 +133,6 @@
   }
 ]
 ```
-## Get a Datum
-`/buildings/:id/rooms/:id/devices/:id/data/??`
+## Get a Reading
+`/buildings/:id/rooms/:id/devices/:id/reading/??`
 ***
