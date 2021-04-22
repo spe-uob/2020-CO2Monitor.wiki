@@ -272,15 +272,15 @@ Delete a sensor
 
 or
 
-`url/api/v1/buildings/:id/rooms/:id/readings/:id`
-
-> NOTE, which url you query with will change the links to that format!
+`url/api/v1/buildings/:id/rooms/:id/sensors/:id/readings/:id`
 
 
 ## GET
 
 ### Get all readings from a sensor
-`GET: url/api/v1/buildings/:id/rooms/:id/readings/list`
+`GET: url/api/v1/buildings/:id/rooms/:id/sensors/:id/readings/list`
+
+`GET: url/api/v1/:id/readings/list`
 
 ```json
 [
@@ -297,7 +297,9 @@ or
 ]
 ```
 ### Get the latest reading
-`GET: url/api/v1/buildings/:id/rooms/:id/readings/latest`
+`GET: url/api/v1/buildings/:id/rooms/:id/sensors/:id/readings/latest`
+
+`GET: url/api/v1/:id/readings/latest`
 
 ```json
 [
@@ -310,7 +312,9 @@ or
 ```
 
 ### Get the latest x readings
-`GET: url/api/v1/buildings/:id/rooms/:id/readings/latest?amt=x`
+`GET: url/api/v1/buildings/:id/rooms/:id/sensors/:id/readings/latest?amt=x`
+
+`GET: url/api/v1/:id/readings/latest?amt=x`
 
 ```json
 [
