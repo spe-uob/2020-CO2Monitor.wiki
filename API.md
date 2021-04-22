@@ -120,6 +120,8 @@ or
 ### Retrieve a List of Rooms
 `GET: url/api/v1/buildings/:id/rooms/list`
 
+> if you have the building id it will only show rooms within the building otherwise it will list all rooms
+
 ```json
 [
   {
@@ -212,6 +214,8 @@ or
 
 ### Retrieve a List of sensors
 `GET: url/api/v1/buildings/:id/rooms/sensors/list`
+
+> if you have the room id it will only show sensors within the room otherwise it will list all sensors
 
 ```json
 [
