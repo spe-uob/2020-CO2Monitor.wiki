@@ -2,9 +2,25 @@
 # API Page
 
 1. [Building](#building)
+    1. [GET](#get)
+    2. [POST](#post)
+    3. [PUT](#put)
+    4. [DEL](#delete)
 2. [Room](#room)
+    1. [GET](#get-1)
+    2. [POST](#post-1)
+    3. [PUT](#put-1)
+    4. [DEL](#delete-1)
 3. [Sensor](#sensor)
+    1. [GET](#get-2)
+    2. [POST](#post-2)
+    3. [PUT](#put-2)
+    4. [DEL](#delete-2)
 4. [Reading](#reading)
+    1. [GET](#get-3)
+    2. [POST](#post-3)
+    3. [PUT](#put-3)
+    4. [DEL](#delete-3)
 
 ***
 # Building
@@ -65,26 +81,46 @@ Add a building
 `curl -X POST url/api/v1/buildings -H 'Content-type:application/json' -d '{"name": "foo"}'`
 
 returns the newly created building
+
 `{"id":3,"links":{"self":"","child":""},"name":"testy"}`
 
 ## PUT
 Edit a building
 
-`$ curl -X PUT url/api/v1/buildings/1 -H 'Content-type:application/json' -d '{"name": "bar"}'`
+`$ curl -X PUT url/api/v1/buildings/3 -H 'Content-type:application/json' -d '{"name": "bar"}'`
 
 returns the edited building
+
 `{"id":3,"links":{"child":"","self":""},"name":"bar"}`
+
+## Delete
+Delete a building
+
+`curl -X DELETE url/api/v1/buildings/1`
 
 ***
 # Room
 
-## Retrieve a List of Rooms
-`/buildings/:id/rooms`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
 | Name        | String      | Name of room               |
 | Links       | Object      | links to self and children |
+
+#### There are 2 allowed ways to query rooms
+
+`url/api/v1/rooms/:id`
+
+or
+
+`url/api/v1/buildings/:id/rooms/:id`
+
+> NOTE, which url you query with will change the links to that format!
+
+## GET
+
+### Retrieve a List of Rooms
+`GET: url/api/v1/buildings/:id/rooms/list`
 
 ```json
 [
@@ -106,19 +142,68 @@ returns the edited building
   }
 ]
 ```
-## Get a Room
-`/buildings/:id/rooms/:id`
+### Get a Room
+`GET: url/api/v1/rooms/:id`
+
+or
+
+`GET: url/api/v1/buildings/:id/rooms/:id`
+
+```json
+{
+    "id": 1,
+    "links": {
+        "child": "http://foo/api/v1/buildings/1/rooms/1/sensors",
+        "self": "http://foo/api/v1/buildings/1/rooms/1"
+    },
+    "name": "1.1"
+}
+```
+
+#### Show all kids
+`/?kids=true`
+
+will return the whole tree for the room including readings
+
+## POST
+Add a room
+
+`curl -X POST url/api/v1/buildings/1/rooms -H 'Content-type:application/json' -d '{"name": "foo"}'`
+
+> Note if you use the other syntax for querying, you have to add the building id to the json like
+`curl -X POST url/api/v1/rooms -H 'Content-type:application/json' -d '{"name": "foo", "building":{"id: 1}}'`
+
+returns the newly created rrom
+
+`{"id":3,"links":{"self":"","child":""},"name":"foo"}`
+
+## PUT
+Edit a room
+
+`$ curl -X PUT url/api/v1/buildings/1/rooms/3 -H 'Content-type:application/json' -d '{"name": "bar"}'`
+
+returns the edited room
+
+`{"id":3,"links":{"child":"","self":""},"name":"bar"}`
+
+## Delete
+Delete a room
+
+`curl -X DELETE url/api/v1/buildings/1/rooms/3`
 
 ***
 # Sensor
 
-## Retrieve a List of Devices
-`/buildings/:id/rooms/:id/sensors`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
 | Description | String      | Description of device      |
 | Links       | Object      | links to self and children |
+
+## GET
+
+### Retrieve a List of Devices
+`/buildings/:id/rooms/:id/sensors`
 
 ```json
 [
@@ -140,19 +225,45 @@ returns the edited building
   }
 ]
 ```
-## Get a Sensor
+### Get a Sensor
 `/buildings/:id/rooms/:id/sensors/:id`
+
+## POST
+Add a building
+
+`curl -X POST url/api/v1/buildings -H 'Content-type:application/json' -d '{"name": "foo"}'`
+
+returns the newly created building
+
+`{"id":3,"links":{"self":"","child":""},"name":"testy"}`
+
+## PUT
+Edit a building
+
+`$ curl -X PUT url/api/v1/buildings/1 -H 'Content-type:application/json' -d '{"name": "bar"}'`
+
+returns the edited building
+
+`{"id":3,"links":{"child":"","self":""},"name":"bar"}`
+
+## Delete
+Delete a building
+
+`curl -X DELETE url/api/v1/buildings/1`
 
 ***
 # Reading
 
-## Retrieve a List of Readings
-`/buildings/:id/rooms/:id/sensors/:id/readings`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
 | ID          | Int         | Primary Key                |
 | Date        | Date        | Date and time of reading   |
 | CO2         | Float       | Amount of CO2              |
+
+## GET
+
+### Retrieve a List of Readings
+`/buildings/:id/rooms/:id/sensors/:id/readings`
 
 ```json
 [
@@ -168,6 +279,30 @@ returns the edited building
   }
 ]
 ```
-## Get a Reading
+### Get a Reading
 `/buildings/:id/rooms/:id/sensors/:id/reading/??`
+
+## POST
+Add a building
+
+`curl -X POST url/api/v1/buildings -H 'Content-type:application/json' -d '{"name": "foo"}'`
+
+returns the newly created building
+
+`{"id":3,"links":{"self":"","child":""},"name":"testy"}`
+
+## PUT
+Edit a building
+
+`$ curl -X PUT url/api/v1/buildings/1 -H 'Content-type:application/json' -d '{"name": "bar"}'`
+
+returns the edited building
+
+`{"id":3,"links":{"child":"","self":""},"name":"bar"}`
+
+## Delete
+Delete a building
+
+`curl -X DELETE url/api/v1/buildings/1`
+
 ***
