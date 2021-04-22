@@ -6,7 +6,7 @@
 4. [Data](#data)
 
 ***
-# Buildings
+# Building
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
@@ -14,7 +14,7 @@
 | Name        | String      | Name of building           |
 
 ***
-# Rooms
+# Room
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
@@ -23,7 +23,7 @@
 | BuildingId  | Long        | Foreign key of building    |
 
 ***
-# Devices
+# Device
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
@@ -32,7 +32,7 @@
 | RoomId      | Long        | Foreign key of Room        |
 
 ***
-# Data
+# Reading
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
