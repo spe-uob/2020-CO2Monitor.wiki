@@ -1,9 +1,9 @@
 # Database 
 
-1. [Buildings](#buildings)
-2. [Rooms](#rooms)
-3. [Devices](#devices)
-4. [Data](#data)
+1. [Building](#building)
+2. [Room](#room)
+3. [Sensor](#sensor)
+4. [Reading](#reading)
 
 ***
 # Building
