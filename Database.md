@@ -39,7 +39,7 @@
 | ID          | Long        | Primary Key                |
 | Date        | Date        | Date and time of reading   |
 | CO2         | Int         | CO2 reading                |
-| SensorId    | Long        | Foreign key of Device      |
+| SensorId    | Long        | Foreign key of Sensor      |
 
 ***
 # Note
@@ -49,17 +49,17 @@ building ->> room ->> device ->> reading
 
 ## example code for Sensor entity
 how the parent is defined in code
-`
+```
 @ManyToOne(fetch = FetchType.LAZY, optional = false)
 @JsonBackReference
 @Getter
 @Setter
 private Room room;
-`
+```
 how the child is defined in code
-`
+```
 @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 @JsonManagedReference
 @Setter
 private Set<Reading> readings;
-`
+```
