@@ -10,10 +10,10 @@
 # Building
 
 ## Retrieve a List of Buildings
-`/buildings`
+`GET: url/api/v1/buildings/list`
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
-| ID          | Int         | Primary Key                |
+| ID          | Long        | Primary Key                |
 | Name        | String      | Name of building           |
 | Links       | Object      | links to self and children |
 
@@ -23,22 +23,38 @@
     "id": 0,
     "name": "MVB",
     "links": {
-      "self": "http://foo/buildings/0",
-      "children": "http://foo/buildings/0/rooms"
+      "self": "http://foo/api/v1/buildings/0",
+      "children": "http://foo/api/v1/buildings/0/rooms"
     }
   },
   {
     "id": 1,
     "name": "Queens",
     "links": {
-      "self": "http://foo/buildings/1",
-      "children": "http://foo/buildings/1/rooms"
+      "self": "http://foo/api/v1/buildings/1",
+      "children": "http://foo/api/v1/buildings/1/rooms"
     }
   }
 ]
 ```
 ## Get a Building
-`/buildings/:id`
+`GET: url/api/v1/buildings/:id`
+
+```json
+{
+    "id": 1,
+    "links": {
+        "self": "http://localhost:8080/api/v1/buildings/1",
+        "child": "http://localhost:8080/api/v1/buildings/1/rooms"
+    },
+    "name": "MVB"
+}
+```
+
+### Show all kids
+`/?kids=true`
+
+will return the whole tree for the building including readings
 
 ***
 # Room
