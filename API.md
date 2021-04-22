@@ -1,13 +1,13 @@
 
 # API Page
 
-1. [Buildings](#buildings)
-2. [Rooms](#rooms)
-3. [Sensors](#sensors)
-4. [Reading](#readings)
+1. [Building](#building)
+2. [Room](#room)
+3. [Sensor](#sensor)
+4. [Reading](#reading)
 
 ***
-# Buildings
+# Building
 
 ## Retrieve a List of Buildings
 `/buildings`
@@ -41,7 +41,7 @@
 `/buildings/:id`
 
 ***
-# Rooms
+# Room
 
 ## Retrieve a List of Rooms
 `/buildings/:id/rooms`
@@ -75,7 +75,7 @@
 `/buildings/:id/rooms/:id`
 
 ***
-# Sensors
+# Sensor
 
 ## Retrieve a List of Devices
 `/buildings/:id/rooms/:id/sensors`
@@ -109,7 +109,7 @@
 `/buildings/:id/rooms/:id/sensors/:id`
 
 ***
-# Readings
+# Reading
 
 ## Retrieve a List of Readings
 `/buildings/:id/rooms/:id/sensors/:id/readings`
