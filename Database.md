@@ -10,7 +10,7 @@
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
-| ID          | Int         | Primary Key                |
+| ID          | Long        | Primary Key                |
 | Name        | String      | Name of building           |
 
 ***
@@ -18,28 +18,27 @@
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
-| ID          | Int         | Primary Key                |
+| ID          | Long        | Primary Key                |
 | Name        | String      | Name of building           |
-| BuildingId  | Int         | Foreign key of building    |
+| BuildingId  | Long        | Foreign key of building    |
 
 ***
 # Devices
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
-| ID          | Int         | Primary Key                |
-| iotId       | Int         | ID of IOT Device           |
+| ID          | Long        | Primary Key[IOT ID]        |
 | Description | String      | Description of Device      |
-| RoomId      | Int         | Foreign key of Room        |
+| RoomId      | Long        | Foreign key of Room        |
 
 ***
 # Data
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
-| ID          | Int         | Primary Key                |
+| ID          | Long        | Primary Key                |
 | Date        | Date        | Date and time of reading   |
-| CO2         | Float       | CO2 reading                |
-| DeviceId    | Int         | Foreign key of Device      |
+| CO2         | Int         | CO2 reading                |
+| DeviceId    | Long        | Foreign key of Device      |
 
 ***
