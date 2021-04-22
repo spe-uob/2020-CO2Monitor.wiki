@@ -279,29 +279,58 @@ or
 
 ## GET
 
-### Retrieve a List of Readings
-`GET: url/api/v1/readings`
+### Get all readings from a sensor
+`GET: url/api/v1/buildings/:id/rooms/:id/readings/list`
 
 ```json
 [
-  {
-    "id": 0,
-    "date": "2021-02-19T19:46:49.9080048",
-    "co2": 31
-  },
-  {
-    "id": 1,
-    "date": "2021-02-19T19:41:49.9080048",
-    "co2": 0
-  }
+    {
+        "id": 1,
+        "date": "2021-04-22T17:05:34Z",
+        "co2": 1603
+    },
+    {
+        "id": 2,
+        "date": "2021-04-22T17:06:34Z",
+        "co2": 1556
+    }
 ]
 ```
-### Get a Reading
-`/buildings/:id/rooms/:id/sensors/:id/reading/??`
+### Get the latest reading
+`GET: url/api/v1/buildings/:id/rooms/:id/readings/latest`
+
+```json
+[
+    {
+        "id": 45,
+        "date": "2021-04-22T17:49:36Z",
+        "co2": 1742
+    }
+]
+```
+
+### Get the latest x readings
+`GET: url/api/v1/buildings/:id/rooms/:id/readings/latest?amt=x`
+
+```json
+[
+    {
+        "id": 45,
+        "date": "2021-04-22T17:49:36Z",
+        "co2": 1742
+    },
+    {
+        "id": 44,
+        "date": "2021-04-22T17:48:36Z",
+        "co2": 1748
+    }
+]
+```
+
 
 ## Delete
 Delete a reading
 
-`curl -X DELETE url/api/v1/buildings/1`
+`curl -X DELETE url/api/v1/reading/:id`
 
 ***
