@@ -47,7 +47,7 @@ Will return 403 if token is bad
 
 Login to get a token 
 
-`curl -X POST url/api/v1/auth-H 'Content-type:application/json' -d '{"username": "foo", "password": "bar"}'`
+`curl -X POST url/api/v1/auth -H 'Content-type:application/json' -d '{"username": "foo", "password": "bar"}'`
 
 Will return a bearer token
 
