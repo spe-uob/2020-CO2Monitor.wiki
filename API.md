@@ -28,9 +28,8 @@
 
 | Syntax      | Data Type   | Description                |
 | :---        | :---        |:---                        |
-| Username          | Int         | Primary Key                |
-| Date        | Date        | Date and time of reading   |
-| CO2         | Float       | Amount of CO2              |
+| Username    | String      | Username                   |
+| Password    | String      | Password                   |
 
 `url/api/v1/auth`
 
