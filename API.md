@@ -1,26 +1,57 @@
 
 # API Page
 
-1. [Building](#building)
+1. [Auth](#authorisation)
     1. [GET](#get)
     2. [POST](#post)
-    3. [PUT](#put)
-    4. [DEL](#delete)
-2. [Room](#room)
+2. [Building](#building)
     1. [GET](#get-1)
     2. [POST](#post-1)
     3. [PUT](#put-1)
     4. [DEL](#delete-1)
-3. [Sensor](#sensor)
+3. [Room](#room)
     1. [GET](#get-2)
     2. [POST](#post-2)
     3. [PUT](#put-2)
     4. [DEL](#delete-2)
-4. [Reading](#reading)
+4. [Sensor](#sensor)
     1. [GET](#get-3)
-    2. [DEL](#delete-3)
+    2. [POST](#post-3)
+    3. [PUT](#put-3)
+    4. [DEL](#delete-3)
+5. [Reading](#reading)
+    1. [GET](#get-4)
+    2. [DEL](#delete-4)
 
 ***
+# Authorisation
+
+| Syntax      | Data Type   | Description                |
+| :---        | :---        |:---                        |
+| Username          | Int         | Primary Key                |
+| Date        | Date        | Date and time of reading   |
+| CO2         | Float       | Amount of CO2              |
+
+`url/api/v1/auth`
+
+## GET
+
+`GET: url/api/v1/auth`
+
+Will return 403 if token is bad
+
+## POST
+
+Login to get a token 
+
+`curl -X POST url/api/v1/auth-H 'Content-type:application/json' -d '{"username": "foo", "password": "bar"}'`
+
+Will return a bearer token
+
+`token: yJhbGciOiJIUzI1N.....`
+
+***
+
 # Building
 
 | Syntax      | Data Type   | Description                |
@@ -32,7 +63,7 @@
 ## GET:
 
 ### Retrieve a List of Buildings
-`GET: url/api/v1/buildings/list`
+`GET: url/api/v1/buildings`
 
 ```json
 [
@@ -96,6 +127,7 @@ Delete a building
 
 `curl -X DELETE url/api/v1/buildings/1`
 
+
 ***
 # Room
 
@@ -118,7 +150,7 @@ or
 ## GET
 
 ### Retrieve a List of Rooms
-`GET: url/api/v1/buildings/:id/rooms/list`
+`GET: url/api/v1/buildings/:id/rooms`
 
 > if you have the building id it will only show rooms within the building otherwise it will list all rooms
 
@@ -213,7 +245,7 @@ or
 ## GET
 
 ### Retrieve a List of sensors
-`GET: url/api/v1/buildings/:id/rooms/sensors/list`
+`GET: url/api/v1/buildings/:id/rooms/sensors`
 
 > if you have the room id it will only show sensors within the room otherwise it will list all sensors
 
@@ -284,7 +316,7 @@ or
 ### Get all readings from a sensor
 `GET: url/api/v1/buildings/:id/rooms/:id/sensors/:id/readings/list`
 
-`GET: url/api/v1/:id/readings/list`
+`GET: url/api/v1/:id/readings`
 
 ```json
 [
