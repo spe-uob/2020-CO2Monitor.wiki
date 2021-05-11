@@ -2,26 +2,26 @@
 # API Page
 
 1. [Auth](#authorisation)
+    1. [Check](#check)
+    2. [Login](#login)
+2. [Building](#building)
     1. [GET](#get)
     2. [POST](#post)
-2. [Building](#building)
+    3. [PUT](#put)
+    4. [DEL](#delete)
+3. [Room](#room)
     1. [GET](#get-1)
     2. [POST](#post-1)
     3. [PUT](#put-1)
     4. [DEL](#delete-1)
-3. [Room](#room)
+4. [Sensor](#sensor)
     1. [GET](#get-2)
     2. [POST](#post-2)
     3. [PUT](#put-2)
     4. [DEL](#delete-2)
-4. [Sensor](#sensor)
-    1. [GET](#get-3)
-    2. [POST](#post-3)
-    3. [PUT](#put-3)
-    4. [DEL](#delete-3)
 5. [Reading](#reading)
-    1. [GET](#get-4)
-    2. [DEL](#delete-4)
+    1. [GET](#get-3)
+    2. [DEL](#delete-3)
 
 ***
 # Authorisation
@@ -33,7 +33,7 @@
 
 `url/api/v1/auth`
 
-## GET
+## Check
 
 `GET: url/api/v1/auth`
 
@@ -43,7 +43,7 @@ with a bearer token header
 
 Will return 403 if token is bad
 
-## POST
+## Login
 
 Login to get a token 
 
