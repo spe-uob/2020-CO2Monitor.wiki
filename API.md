@@ -38,6 +38,10 @@
 
 `GET: url/api/v1/auth`
 
+with a bearer token header
+
+`'Authorization': 'Bearer ' + token`
+
 Will return 403 if token is bad
 
 ## POST
